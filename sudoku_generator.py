@@ -94,7 +94,6 @@ class SudokuGenerator:
                 self.board[row][col] = 0
                 removed += 1
 
-
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
