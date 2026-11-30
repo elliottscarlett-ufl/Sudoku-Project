@@ -16,7 +16,9 @@ def draw_text(screen, text, size, color, x, y):
     surface = font.render(text, True, color)
     screen.blit(surface, surface.get_rect(center=(x, y)))
 
-    
+
+# draws the row of buttons
+# returns a dictionary of {button name: button rectangle}
 # draws the row of buttons
 # returns a dictionary of {button name: button rectangle}
 def draw_button_row(screen, names, center_y):
@@ -30,7 +32,7 @@ def draw_button_row(screen, names, center_y):
         pygame.draw.rect(screen, BUTTON_COLOR, rect)
         pygame.draw.rect(screen, BUTTON_BORDER_COLOR, rect, 4)
         draw_text(screen, name.upper(), screen_width // 28,
-                  BUTTON_TEXT_COLOR, rect.center)
+                  BUTTON_TEXT_COLOR, rect.center[0], rect.center[1])
 
         buttons[name] = rect
 
@@ -52,9 +54,9 @@ def draw_start_screen(screen):
     screen.fill(BACKGROUND_COLOR)
 
     draw_text(screen, "Welcome to Sudoku", width // 11,
-              TEXT_COLOR, (width // 2, height // 4))
+              TEXT_COLOR, width // 2, height // 4)
     draw_text(screen, "Select Game Mode:", width // 15,
-              TEXT_COLOR, (width // 2, height // 2))
+              TEXT_COLOR, width // 2, height // 2)
 
     return draw_button_row(screen, ["easy", "medium", "hard"],
                            height * 2 // 3)
@@ -67,7 +69,7 @@ def draw_game_won_screen(screen):
     screen.fill(BACKGROUND_COLOR)
 
     draw_text(screen, "Game Won!", width // 8,
-              TEXT_COLOR, (width // 2, height // 3))
+              TEXT_COLOR, width // 2, height // 3)
 
     return draw_button_row(screen, ["exit"], height * 3 // 5)
 
@@ -79,7 +81,7 @@ def draw_game_over_screen(screen):
     screen.fill(BACKGROUND_COLOR)
 
     draw_text(screen, "Game Over :(", width // 8,
-              TEXT_COLOR, (width // 2, height // 3))
+              TEXT_COLOR, width // 2, height // 3)
 
     return draw_button_row(screen, ["restart"], height * 3 // 5)
 
